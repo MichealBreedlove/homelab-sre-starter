@@ -1,0 +1,38 @@
+{
+  "slos": [
+    {
+      "service": "plex",
+      "objective": "availability",
+      "target": 0.995,
+      "window": "30d",
+      "sli": {
+        "type": "http_health",
+        "endpoint": "http://plex.local:32400/web",
+        "interval": "60s"
+      }
+    },
+    {
+      "service": "nas",
+      "objective": "availability",
+      "target": 0.999,
+      "window": "30d",
+      "sli": {
+        "type": "http_health",
+        "endpoint": "http://nas.local/api/v2.0/system/state",
+        "interval": "60s"
+      }
+    },
+    {
+      "service": "dns",
+      "objective": "latency_p99",
+      "target_ms": 50,
+      "window": "7d",
+      "sli": {
+        "type": "dns_query",
+        "server": "10.1.1.1",
+        "query": "example.com",
+        "interval": "30s"
+      }
+    }
+  ]
+}
